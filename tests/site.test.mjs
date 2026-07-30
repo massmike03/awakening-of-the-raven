@@ -81,7 +81,7 @@ test('introduces the outdoors mission and links safely to YouTube', () => {
 
   assert.match(page, /military veterans/i);
   assert.match(page, /disabled veterans/i);
-  assert.match(page, /free hunting experiences/i);
+  assert.match(page, /free hunting\s+experiences/i);
   assert.match(page, /hunting, fishing, travel, and equipment reviews/i);
   assert.ok(youtubeAnchor, 'YouTube link is present');
   assert.match(youtubeAnchor, /target="_blank" rel="noreferrer"/);

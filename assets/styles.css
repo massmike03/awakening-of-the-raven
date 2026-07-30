@@ -230,6 +230,44 @@ nav a:focus {
   text-align: center;
 }
 
+.story-postcards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.8rem, 2vw, 1.4rem);
+  width: min(1120px, calc(100% - 2rem));
+  margin: -1.5rem auto 4.5rem;
+  padding: 0 clamp(0.25rem, 2vw, 1.25rem);
+}
+
+.story-postcard {
+  margin: 0;
+  padding: 0.55rem 0.55rem 1.35rem;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid rgba(166, 75, 52, 0.2);
+  border-radius: 4px;
+  box-shadow: 0 16px 32px rgba(72, 42, 31, 0.14);
+}
+
+.story-postcard img,
+.author-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.story-postcard--left {
+  transform: rotate(-1.2deg);
+}
+
+.story-postcard--center {
+  transform: translateY(-0.5rem);
+}
+
+.story-postcard--right {
+  transform: rotate(1.2deg);
+}
+
 .introduction h2,
 .section-heading h2,
 .author h2 {
@@ -272,29 +310,23 @@ nav a:focus {
   box-shadow: 0 18px 34px rgba(72, 42, 31, 0.1);
 }
 
-.cover-placeholder {
+.book-cover-frame {
   display: grid;
-  min-height: 18rem;
-  padding: 1rem;
-  color: rgba(255, 253, 248, 0.84);
+  min-height: 24rem;
+  padding: 0.75rem;
   background:
     radial-gradient(circle at 50% 23%, rgba(255, 248, 238, 0.17), transparent 5rem),
     linear-gradient(145deg, #1f3136, #7b3427 54%, #a64b34);
-  place-items: end center;
-  text-align: center;
+  place-items: center;
 }
 
-.cover-placeholder span,
-.author-portrait span {
-  display: inline-block;
-  padding: 0.45rem 0.55rem;
-  background: rgba(24, 19, 21, 0.38);
-  border: 1px solid rgba(255, 248, 238, 0.28);
-  border-radius: 6px;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.book-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 32rem;
+  object-fit: contain;
+  box-shadow: 0 12px 24px rgba(24, 19, 21, 0.3);
 }
 
 .book-card__body {
@@ -331,7 +363,7 @@ nav a:focus {
 
 .author {
   display: grid;
-  grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1fr);
+  grid-template-columns: minmax(18rem, 1.1fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(1.5rem, 4vw, 3rem);
   padding: clamp(1.25rem, 3vw, 2rem);
@@ -340,17 +372,31 @@ nav a:focus {
   border-radius: 8px;
 }
 
-.author-portrait {
-  display: grid;
-  min-height: 18rem;
-  color: rgba(255, 253, 248, 0.88);
-  background:
-    radial-gradient(circle at 50% 30%, rgba(232, 183, 167, 0.5), transparent 5.5rem),
-    linear-gradient(160deg, #173f4a, #614236);
+.author-photo {
+  overflow: hidden;
   border-radius: 8px;
-  place-items: end center;
-  padding: 1rem;
-  text-align: center;
+  box-shadow: 0 18px 34px rgba(72, 42, 31, 0.14);
+}
+
+.author-photo img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.author-copy p:not(.eyebrow) {
+  color: var(--muted-ink);
+}
+
+.button--youtube {
+  margin-top: 0.35rem;
+  background: var(--canal-ink);
+  border-color: var(--canal-ink);
+}
+
+.button--youtube:hover,
+.button--youtube:focus {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
 }
 
 .site-footer {
@@ -435,8 +481,19 @@ nav a:focus {
     grid-template-columns: 1fr;
   }
 
-  .cover-placeholder {
-    min-height: 16rem;
+  .story-postcards {
+    grid-template-columns: 1fr;
+    margin-top: 0;
+  }
+
+  .story-postcard--left,
+  .story-postcard--center,
+  .story-postcard--right {
+    transform: none;
+  }
+
+  .book-cover-frame {
+    min-height: 0;
   }
 
   .author {
