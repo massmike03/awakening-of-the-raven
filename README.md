@@ -5,7 +5,13 @@ The local source for the one-page website for Fred Ellis's Raven book series.
 ## Local development
 
 No dependencies are required. Open `index.html` in a browser once the site has
-been added, or serve the directory with any static file server.
+been added, or run a local server:
+
+```sh
+python3 -m http.server 4173 --directory .
+```
+
+Then visit [http://localhost:4173](http://localhost:4173).
 
 Run the automated checks with:
 
@@ -26,3 +32,8 @@ This project stays local until explicitly approved for publication. Do not add a
 remote, push source material, publish the site, or change DNS settings without
 the owner's explicit approval. Full book PDFs and other private source material
 must never be committed or published.
+
+GitHub Pages has not been configured or activated. Final book covers and the
+author portrait will replace the temporary assets in `assets/images/`; preserve
+each image's descriptive alternative text and explicit `width` and `height`
+attributes when doing so.
