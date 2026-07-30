@@ -15,3 +15,5 @@ All notable changes to this project will be documented here.
   crops, and Fred Ellis's outdoor portrait as optimized WebP derivatives.
 - Added Fred's C & F Outdoors Adventures veterans mission and a safe external
   link to the channel on YouTube.
+- Published the approved review snapshot to GitHub Pages while leaving the
+  GoDaddy domain unmodified.
