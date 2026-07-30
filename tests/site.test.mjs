@@ -3,6 +3,9 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const page = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const awakeningAmazonUrl = 'https://www.amazon.com/gp/product/B0DMQ8HX48';
+const reawakeningAmazonUrl = 'https://www.amazon.com/dp/B0H9ZGJHDZ';
+const anchorTags = [...page.matchAll(/<a\b[^>]*>/g)].map(([anchorTag]) => anchorTag);
 
 test('provides the Raven Series page structure and essential reader paths', () => {
   assert.match(page, /<html lang="en">/);
@@ -18,7 +21,17 @@ test('provides the Raven Series page structure and essential reader paths', () =
 });
 
 test('uses safe external purchase links and visible image replacement notes', () => {
-  assert.match(page, /target="_blank" rel="noreferrer"/);
+  for (const url of [awakeningAmazonUrl, reawakeningAmazonUrl]) {
+    assert.ok(
+      anchorTags.some(
+        (anchorTag) =>
+          anchorTag.includes(`href="${url}"`) &&
+          anchorTag.includes('target="_blank" rel="noreferrer"')
+      ),
+      `${url} has a safe external purchase link`
+    );
+  }
+
   assert.match(page, /Temporary book-cover artwork/);
   assert.match(page, /Temporary author portrait/);
 });
