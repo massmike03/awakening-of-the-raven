@@ -164,7 +164,7 @@ done
 du -ch assets/images/*.webp
 ```
 
-Expected: two `683x1024` covers, three `960x720` scenes, one `1400x726` portrait, all WebP, with a combined payload materially smaller than the source images.
+Expected: two `682x1024` covers, three `960x720` scenes, one `1400x726` portrait, all WebP, with a combined payload materially smaller than the source images.
 
 ### Task 3: Render the image-led editorial postcard page
 
