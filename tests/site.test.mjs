@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const page = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const styles = await readFile(new URL('../assets/styles.css', import.meta.url), 'utf8');
 const awakeningAmazonUrl = 'https://www.amazon.com/gp/product/B0DMQ8HX48';
 const reawakeningAmazonUrl = 'https://www.amazon.com/dp/B0H9ZGJHDZ';
 const anchorTags = [...page.matchAll(/<a\b[^>]*>/g)].map(([anchorTag]) => anchorTag);
@@ -34,4 +35,13 @@ test('uses safe external purchase links and visible image replacement notes', ()
 
   assert.match(page, /Temporary book-cover artwork/);
   assert.match(page, /Temporary author portrait/);
+});
+
+test('defines the approved postcard palette and responsive book layout', () => {
+  assert.match(styles, /--cream:\s*#fff8ee/);
+  assert.match(styles, /--blush:\s*#e8b7a7/);
+  assert.match(styles, /--terracotta:\s*#a64b34/);
+  assert.match(styles, /\.book-grid\s*\{[\s\S]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(styles, /@media\s*\(max-width:\s*700px\)/);
+  assert.match(styles, /\.skip-link:focus/);
 });
