@@ -41,7 +41,7 @@ Create text-free, optimized crops from three illustrations:
 
 - `PHOTO-2026-07-29-19-29-11.jpg`: the couple at sunset by the water.
 - `PHOTO-2026-07-29-19-29-13 2.jpg`: the couple on a Giethoorn canal.
-- `PHOTO-2026-07-29-19-29-14 4.jpg`: the couple dancing in Dutch dress.
+- `PHOTO-2026-07-29-19-29-10 2.jpg`: a warm portrait of Charlotte.
 
 The crops must remove chapter numbers and chapter titles. They are supporting
 illustrations, not a gallery or plot summary. Use concise accessible

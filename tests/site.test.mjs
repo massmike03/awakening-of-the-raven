@@ -12,7 +12,7 @@ const imagePaths = [
   'assets/images/reawakening-cover.webp',
   'assets/images/story-sunset.webp',
   'assets/images/story-canal.webp',
-  'assets/images/story-dance.webp',
+  'assets/images/story-charlotte.webp',
   'assets/images/fred-ellis-outdoors.webp',
 ];
 const anchorTags = [...page.matchAll(/<a\b[^>]*>/g)].map(([anchorTag]) => anchorTag);

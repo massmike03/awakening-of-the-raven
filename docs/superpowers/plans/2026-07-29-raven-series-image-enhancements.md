@@ -16,7 +16,7 @@
 - Create `assets/images/reawakening-cover.webp`: front-cover derivative for Book 2.
 - Create `assets/images/story-sunset.webp`: text-free illustrated sunset scene.
 - Create `assets/images/story-canal.webp`: text-free Giethoorn canal scene.
-- Create `assets/images/story-dance.webp`: text-free Dutch dance scene.
+- Create `assets/images/story-charlotte.webp`: text-free Charlotte portrait.
 - Create `assets/images/fred-ellis-outdoors.webp`: optimized author portrait.
 - Modify `tests/site.test.mjs`: assert all image paths and attributes, YouTube content and link safety, responsive image layouts, and PDF exclusion.
 - Modify `index.html`: add the story strip, real covers, author photograph, outdoors mission, and YouTube call to action.
@@ -42,7 +42,7 @@ const imagePaths = [
   'assets/images/reawakening-cover.webp',
   'assets/images/story-sunset.webp',
   'assets/images/story-canal.webp',
-  'assets/images/story-dance.webp',
+  'assets/images/story-charlotte.webp',
   'assets/images/fred-ellis-outdoors.webp',
 ];
 const youtubeUrl = 'https://www.youtube.com/@natureschild53';
@@ -115,7 +115,7 @@ git commit -m "test: define Raven image and author content"
 - Create: `assets/images/reawakening-cover.webp`
 - Create: `assets/images/story-sunset.webp`
 - Create: `assets/images/story-canal.webp`
-- Create: `assets/images/story-dance.webp`
+- Create: `assets/images/story-charlotte.webp`
 - Create: `assets/images/fred-ellis-outdoors.webp`
 
 - [ ] **Step 1: Create the destination directory**
@@ -140,9 +140,9 @@ ffmpeg -y -i "/Users/mellis/Downloads/PHOTO-2026-07-29-19-29-10.jpg" -vf "crop=6
 Run:
 
 ```bash
-ffmpeg -y -i "/Users/mellis/Downloads/PHOTO-2026-07-29-19-29-11.jpg" -vf "crop=948:711:500:0,scale=960:720" -c:v libwebp -quality 80 assets/images/story-sunset.webp
-ffmpeg -y -i "/Users/mellis/Downloads/PHOTO-2026-07-29-19-29-13 2.jpg" -vf "crop=1182:887:0:300,scale=960:720" -c:v libwebp -quality 80 assets/images/story-canal.webp
-ffmpeg -y -i "/Users/mellis/Downloads/PHOTO-2026-07-29-19-29-14 4.jpg" -vf "crop=1023:767:0:260,scale=960:720" -c:v libwebp -quality 80 assets/images/story-dance.webp
+ffmpeg -y -i "/Users/mellis/Downloads/PHOTO-2026-07-29-19-29-11.jpg" -vf "crop=868:651:580:100,scale=960:720" -c:v libwebp -quality 80 assets/images/story-sunset.webp
+ffmpeg -y -i "/Users/mellis/Downloads/PHOTO-2026-07-29-19-29-13 2.jpg" -vf "crop=1182:887:0:400,scale=960:720" -c:v libwebp -quality 80 assets/images/story-canal.webp
+ffmpeg -y -i "/Users/mellis/Downloads/PHOTO-2026-07-29-19-29-10 2.jpg" -vf "crop=998:748:450:250,scale=960:720" -c:v libwebp -quality 80 assets/images/story-charlotte.webp
 ```
 
 - [ ] **Step 4: Optimize Fred's outdoor portrait**
@@ -215,11 +215,11 @@ Use `reawakening-cover.webp` and the exact Book 2 title in its alternative text.
   </figure>
   <figure class="story-postcard story-postcard--right">
     <img
-      src="assets/images/story-dance.webp"
+      src="assets/images/story-charlotte.webp"
       width="960"
       height="720"
       loading="lazy"
-      alt="Illustration of young Fred and Charlotte dancing in traditional Dutch dress"
+      alt="Illustration of Charlotte smiling at home"
     >
   </figure>
 </section>
