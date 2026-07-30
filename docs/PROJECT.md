@@ -2,7 +2,9 @@
 
 ## Status
 
-Foundation established; homepage implementation is next.
+Local responsive one-page homepage is implemented and verified. Automated tests
+exist and pass locally. The project remains local-only until Fred explicitly
+approves a public release.
 
 ## Goal
 
@@ -19,7 +21,8 @@ The Raven Series, and sends readers to the books' Amazon listings.
 - Books: *The Awakening of the Raven* and *The (Re)Awakening of the Raven:
   Charlotte's Version*.
 - Contact: C & F Outdoors Adventures — `fredellis52@gmail.com`.
-- Until final assets are supplied, use clearly replaceable image placeholders.
+- Temporary image placeholders remain in place until approved public assets are
+  supplied.
 
 ## Privacy and publishing guardrails
 
@@ -40,7 +43,11 @@ The Raven Series, and sends readers to the books' Amazon listings.
 
 ## Next actions
 
-1. Build the responsive homepage and its placeholder assets.
-2. Add automated checks for key content and links.
-3. Review locally with the owner and replace placeholders as assets arrive.
-4. Only after approval, create a remote and configure GitHub Pages and GoDaddy.
+1. Replace temporary book covers, author portrait, supporting images, and bio or
+   series copy only after approved public assets are supplied.
+2. Review the local homepage with Fred and capture any requested copy or layout
+   edits before publication.
+3. Separately authorize GitHub Pages setup and GoDaddy DNS changes when Fred is
+   ready for a public release.
+4. Keep all work local until that deployment approval is given; do not add a
+   remote, push, alter DNS, or deploy beforehand.

@@ -19,6 +19,7 @@ test('provides the Raven Series page structure and essential reader paths', () =
   assert.match(page, /https:\/\/www\.amazon\.com\/dp\/B0H9ZGJHDZ/);
   assert.match(page, /mailto:fredellis52%40gmail\.com/);
   assert.match(page, /C &amp; F Outdoors Adventures/);
+  assert.doesNotMatch(page, /©\s*<span[^>]*>&copy;<\/span>/);
 });
 
 test('uses safe external purchase links and visible image replacement notes', () => {
