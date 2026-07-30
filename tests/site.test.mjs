@@ -41,7 +41,12 @@ test('defines the approved postcard palette and responsive book layout', () => {
   assert.match(styles, /--cream:\s*#fff8ee/);
   assert.match(styles, /--blush:\s*#e8b7a7/);
   assert.match(styles, /--terracotta:\s*#a64b34/);
+  assert.match(styles, /\.hero\s*\{[\s\S]*min-height:\s*clamp\(24rem, 54vh, 34rem\);/);
+  assert.match(styles, /\.hero\s*\{[\s\S]*padding:\s*clamp\(2rem, 5vw, 4rem\);/);
+  assert.match(styles, /\.hero h1\s*\{[\s\S]*font-size:\s*clamp\(3rem, 8vw, 6\.2rem\);/);
+  assert.match(styles, /\.hero::after\s*\{[\s\S]*height:\s*6\.5rem;/);
   assert.match(styles, /\.book-grid\s*\{[\s\S]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(styles, /@media\s*\(max-width:\s*700px\)/);
+  assert.match(styles, /@media\s*\(max-width:\s*700px\)\s*\{[\s\S]*\.hero\s*\{[\s\S]*min-height:\s*26rem;/);
   assert.match(styles, /\.skip-link:focus/);
 });

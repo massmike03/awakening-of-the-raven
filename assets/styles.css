@@ -136,9 +136,9 @@ nav a:focus {
   display: grid;
   align-content: center;
   width: min(1120px, calc(100% - 2rem));
-  min-height: clamp(28rem, 62vh, 43rem);
-  margin: 0 auto 3rem;
-  padding: clamp(3.25rem, 7vw, 6.5rem);
+  min-height: clamp(24rem, 54vh, 34rem);
+  margin: 0 auto 2rem;
+  padding: clamp(2rem, 5vw, 4rem);
   overflow: hidden;
   color: var(--raven);
   background:
@@ -151,8 +151,8 @@ nav a:focus {
 
 .hero::after {
   width: min(18rem, 42vw);
-  height: 11rem;
-  margin-top: 2rem;
+  height: 6.5rem;
+  margin-top: 1.25rem;
   content: "";
   background:
     linear-gradient(90deg, transparent 0 48%, rgba(47, 102, 118, 0.55) 48% 52%, transparent 52%),
@@ -163,7 +163,7 @@ nav a:focus {
 .hero h1 {
   max-width: 11ch;
   margin-bottom: 1rem;
-  font-size: clamp(3.35rem, 10vw, 7.6rem);
+  font-size: clamp(3rem, 8vw, 6.2rem);
   line-height: 0.92;
   letter-spacing: 0;
 }
@@ -408,8 +408,8 @@ nav a:focus {
   }
 
   .hero {
-    min-height: 32rem;
-    padding: 2rem 1.25rem;
+    min-height: 26rem;
+    padding: 1.5rem 1.25rem;
     border-radius: 8px;
   }
 
