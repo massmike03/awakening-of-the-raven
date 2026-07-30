@@ -206,6 +206,11 @@ nav a:focus {
   box-shadow: none;
 }
 
+.button--secondary:hover,
+.button--secondary:focus {
+  color: var(--white);
+}
+
 .introduction,
 .books,
 .author {

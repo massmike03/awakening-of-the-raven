@@ -57,6 +57,7 @@ test('defines the approved postcard palette and responsive book layout', () => {
   assert.match(styles, /@media\s*\(max-width:\s*700px\)\s*\{[\s\S]*\.hero\s*\{[\s\S]*min-height:\s*26rem;/);
   assert.match(styles, /\.story-postcards\s*\{[\s\S]*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\)/);
   assert.match(styles, /@media\s*\(max-width:\s*700px\)\s*\{[\s\S]*\.story-postcards\s*\{[\s\S]*grid-template-columns:\s*1fr;/);
+  assert.match(styles, /\.button--secondary:hover,\s*\.button--secondary:focus\s*\{[\s\S]*color:\s*var\(--white\);/);
   assert.match(styles, /\.skip-link:focus/);
 });
 
