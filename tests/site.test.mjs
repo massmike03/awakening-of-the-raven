@@ -1,11 +1,20 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const page = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const styles = await readFile(new URL('../assets/styles.css', import.meta.url), 'utf8');
 const awakeningAmazonUrl = 'https://www.amazon.com/gp/product/B0DMQ8HX48';
 const reawakeningAmazonUrl = 'https://www.amazon.com/dp/B0H9ZGJHDZ';
+const youtubeUrl = 'https://www.youtube.com/@natureschild53';
+const imagePaths = [
+  'assets/images/awakening-cover.webp',
+  'assets/images/reawakening-cover.webp',
+  'assets/images/story-sunset.webp',
+  'assets/images/story-canal.webp',
+  'assets/images/story-dance.webp',
+  'assets/images/fred-ellis-outdoors.webp',
+];
 const anchorTags = [...page.matchAll(/<a\b[^>]*>/g)].map(([anchorTag]) => anchorTag);
 
 test('provides the Raven Series page structure and essential reader paths', () => {
@@ -22,7 +31,7 @@ test('provides the Raven Series page structure and essential reader paths', () =
   assert.doesNotMatch(page, /©\s*<span[^>]*>&copy;<\/span>/);
 });
 
-test('uses safe external purchase links and visible image replacement notes', () => {
+test('uses safe external purchase links', () => {
   for (const url of [awakeningAmazonUrl, reawakeningAmazonUrl]) {
     assert.ok(
       anchorTags.some(
@@ -33,9 +42,6 @@ test('uses safe external purchase links and visible image replacement notes', ()
       `${url} has a safe external purchase link`
     );
   }
-
-  assert.match(page, /Temporary book-cover artwork/);
-  assert.match(page, /Temporary author portrait/);
 });
 
 test('defines the approved postcard palette and responsive book layout', () => {
@@ -49,5 +55,39 @@ test('defines the approved postcard palette and responsive book layout', () => {
   assert.match(styles, /\.book-grid\s*\{[\s\S]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(styles, /@media\s*\(max-width:\s*700px\)/);
   assert.match(styles, /@media\s*\(max-width:\s*700px\)\s*\{[\s\S]*\.hero\s*\{[\s\S]*min-height:\s*26rem;/);
+  assert.match(styles, /\.story-postcards\s*\{[\s\S]*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(styles, /@media\s*\(max-width:\s*700px\)\s*\{[\s\S]*\.story-postcards\s*\{[\s\S]*grid-template-columns:\s*1fr;/);
   assert.match(styles, /\.skip-link:focus/);
+});
+
+test('uses six optimized local images with accessible dimensions and lazy loading', async () => {
+  const imageTags = [...page.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag);
+
+  assert.equal(imageTags.length, imagePaths.length);
+
+  for (const imagePath of imagePaths) {
+    const imageTag = imageTags.find((tag) => tag.includes(`src="${imagePath}"`));
+    assert.ok(imageTag, `${imagePath} is rendered`);
+    assert.match(imageTag, /\balt="[^"]*"/);
+    assert.match(imageTag, /\bwidth="\d+"/);
+    assert.match(imageTag, /\bheight="\d+"/);
+    assert.match(imageTag, /\bloading="lazy"/);
+    await access(new URL(`../${imagePath}`, import.meta.url));
+  }
+});
+
+test('introduces the outdoors mission and links safely to YouTube', () => {
+  const youtubeAnchor = anchorTags.find((tag) => tag.includes(`href="${youtubeUrl}"`));
+
+  assert.match(page, /military veterans/i);
+  assert.match(page, /disabled veterans/i);
+  assert.match(page, /free hunting experiences/i);
+  assert.match(page, /hunting, fishing, travel, and equipment reviews/i);
+  assert.ok(youtubeAnchor, 'YouTube link is present');
+  assert.match(youtubeAnchor, /target="_blank" rel="noreferrer"/);
+});
+
+test('does not reference private PDFs or raw source filenames', () => {
+  assert.doesNotMatch(page, /\.pdf/i);
+  assert.doesNotMatch(page, /PHOTO-2026|Screenshot 2026/i);
 });
