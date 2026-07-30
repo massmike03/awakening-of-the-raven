@@ -17,3 +17,5 @@ All notable changes to this project will be documented here.
   link to the channel on YouTube.
 - Published the approved review snapshot to GitHub Pages while leaving the
   GoDaddy domain unmodified.
+- Connected `awakeningoftheraven.com` and its `www` variant to GitHub Pages
+  with enforced HTTPS.

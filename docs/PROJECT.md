@@ -2,11 +2,11 @@
 
 ## Status
 
-The responsive one-page homepage is published for review at
-`https://massmike03.github.io/awakening-of-the-raven/`. It includes two book
-covers, three story-atmosphere illustrations, Fred's outdoor portrait, and his
-C & F Outdoors Adventures biography and YouTube link. Automated tests pass
-locally. The GoDaddy domain has not been connected yet.
+The responsive one-page homepage is published at
+`https://awakeningoftheraven.com/`. It includes two book covers, three
+story-atmosphere illustrations, Fred's outdoor portrait, and his C & F Outdoors
+Adventures biography and YouTube link. Automated tests pass locally. GitHub
+Pages serves both the apex and `www` domains with enforced HTTPS.
 
 ## Goal
 
@@ -45,12 +45,12 @@ The Raven Series, and sends readers to the books' Amazon listings.
 - [x] Three approved supporting illustrations
 - [x] Author and C & F Outdoors Adventures biography
 - [x] Confirmed Amazon listing URLs
-- [ ] GoDaddy DNS configuration, after publication approval
+- [x] GoDaddy DNS configuration and GitHub Pages HTTPS
 
 ## Next actions
 
 1. Review the live homepage with Fred and capture requested copy or layout
    edits.
 2. Publish approved revisions to the GitHub Pages review site.
-3. Separately authorize the GoDaddy DNS changes when Fred is ready to connect
-   `awakeningoftheraven.com`.
+3. Keep the GitHub Pages custom-domain and HTTPS settings intact for future
+   releases.
