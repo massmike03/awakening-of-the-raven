@@ -149,17 +149,6 @@ nav a:focus {
   box-shadow: var(--shadow);
 }
 
-.hero::after {
-  width: min(18rem, 42vw);
-  height: 6.5rem;
-  margin-top: 1.25rem;
-  content: "";
-  background:
-    linear-gradient(90deg, transparent 0 48%, rgba(47, 102, 118, 0.55) 48% 52%, transparent 52%),
-    repeating-linear-gradient(0deg, rgba(45, 33, 27, 0.16) 0 1px, transparent 1px 13px);
-  opacity: 0.6;
-}
-
 .hero h1 {
   max-width: 11ch;
   margin-bottom: 1rem;
